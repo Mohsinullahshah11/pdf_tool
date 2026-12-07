@@ -19,11 +19,11 @@ class pdfOperations:
         pages = list(range(int(self.fromPage)-1,int(self.toPage)))
 
         reader = PdfReader(self.path)
-        writer = PdfWriter()
+        selected_writer = PdfWriter()
         rest_writer = PdfWriter()
         for page in range(len(reader.pages)):
             if page in pages:
-                writer.add_page(reader.pages[page])
+                selected_writer.add_page(reader.pages[page])
             else:
                 rest_writer.add_page(reader.pages[page])
 
@@ -31,7 +31,7 @@ class pdfOperations:
         writerPath1 = f'{self.path}1{now}'
             
         # with open(writerPath1,'wb') as file:
-        writer.write(writerPath1)
+        selected_writer.write(writerPath1)
         resultFilesPath.append(writerPath1)
 
 
